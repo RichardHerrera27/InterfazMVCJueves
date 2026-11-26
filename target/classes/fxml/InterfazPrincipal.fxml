@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.net.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" styleClass="mainFxmlClass" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.vistamvc.controller.interfaz.InterfazPrincipalController">
+    <stylesheets>
+        <URL value="@/styles/interfazprincipal.css"/>
+    </stylesheets>
+    <stylesheets>
+        <URL value="@estilos.css" />
+    </stylesheets>
+
+    <padding>
+        <Insets top="28" right="28" bottom="28" left="28" />
+    </padding>
+
+    <!-- Encabezado -->
+    <VBox styleClass="header-box" spacing="4">
+        <Label fx:id="titleLabel" text="Suma rápida" styleClass="title-label" />
+        <Label fx:id="subtitleLabel" text="Ingresa dos valores numéricos para calcular el total." styleClass="subtitle-label" />
+    </VBox>
+
+    <!-- Tarjeta principal -->
+    <VBox fx:id="cardContainer" styleClass="surface-card" spacing="18">
+        <padding>
+            <Insets top="22" right="22" bottom="22" left="22" />
+        </padding>
+
+        <GridPane fx:id="inputsGrid" styleClass="inputs-grid" hgap="14" vgap="12">
+            <columnConstraints>
+                <ColumnConstraints hgrow="ALWAYS" percentWidth="50" />
+                <ColumnConstraints hgrow="ALWAYS" percentWidth="50" />
+            </columnConstraints>
+
+            <VBox styleClass="field-group" spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                <Label text="Primer número" styleClass="field-label" />
+                <TextField fx:id="firstNumberField"
+                           promptText="0.00"
+                           styleClass="input-field" />
+            </VBox>
+
+            <VBox styleClass="field-group" spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                <Label text="Segundo número" styleClass="field-label" />
+                <TextField fx:id="secondNumberField"
+                           promptText="0.00"
+                           styleClass="input-field" />
+            </VBox>
+        </GridPane>
+
+        <!-- Barra de acciones -->
+        <HBox fx:id="actionsBar" styleClass="actions-bar" spacing="10" alignment="CENTER_LEFT">
+            <Button fx:id="sumButton"
+                    text="Sumar"
+                    defaultButton="true"
+                    onAction="#handleSumar"
+                    styleClass="primary-button"
+                    maxWidth="Infinity"
+                    HBox.hgrow="ALWAYS" />
+
+            <Button fx:id="clearButton"
+                    text="Limpiar"
+                    onAction="#handleLimpiar"
+                    styleClass="ghost-button" />
+        </HBox>
+
+        <!-- Panel de resultado y estado de validación -->
+        <VBox fx:id="resultPanel" styleClass="result-panel" spacing="6">
+            <HBox styleClass="result-header" alignment="CENTER_LEFT">
+                <Label text="RESULTADO" styleClass="result-caption" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Label fx:id="statusBadgeLabel" text="Listo" styleClass="status-badge" />
+            </HBox>
+
+            <Label fx:id="resultValueLabel"
+                   text="—"
+                   styleClass="result-value"
+                   maxWidth="Infinity" />
+
+            <Label fx:id="feedbackLabel"
+                   text=""
+                   styleClass="feedback-label"
+                   wrapText="true"
+                   managed="false"
+                   visible="false" />
+        </VBox>
+    </VBox>
+</AnchorPane>

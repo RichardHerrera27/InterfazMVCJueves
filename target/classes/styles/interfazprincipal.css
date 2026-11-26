@@ -1,0 +1,230 @@
+/* ==========================================================================
+   Variables globales y tokens de diseño (Dark Mode - Linear / Raycast)
+   ========================================================================== */
+.root {
+    -fx-primary-bg: #0F172A;
+    -fx-surface-bg: #1E293B;
+    -fx-elevated-bg: #162033;
+    -fx-input-bg: #0B1220;
+
+    -fx-text-primary: #F8FAFC;
+    -fx-text-secondary: #94A3B8;
+    -fx-text-muted: #64748B;
+
+    -fx-accent: #3B82F6;
+    -fx-accent-hover: #2563EB;
+    -fx-accent-pressed: #1D4ED8;
+    -fx-accent-glow: rgba(59, 130, 246, 0.22);
+
+    -fx-border-subtle: rgba(148, 163, 184, 0.16);
+    -fx-border-hover: rgba(148, 163, 184, 0.32);
+
+    -fx-error-color: #F87171;
+    -fx-error-bg: rgba(239, 68, 68, 0.12);
+    -fx-error-border: rgba(248, 113, 113, 0.65);
+
+    -fx-success-color: #34D399;
+    -fx-success-bg: rgba(52, 211, 153, 0.12);
+
+    -fx-font-sans: "Inter", "Segoe UI", "Roboto", system-ui, sans-serif;
+    -fx-font-mono: "JetBrains Mono", "Cascadia Code", "Consolas", monospace;
+
+    -fx-background-color: -fx-primary-bg;
+    -fx-font-family: -fx-font-sans;
+    -fx-text-fill: -fx-text-primary;
+}
+
+/* ==========================================================================
+   Contenedores principales
+   ========================================================================== */
+.app-shell {
+    -fx-background-color: -fx-primary-bg;
+    -fx-min-width: 440px;
+    -fx-min-height: 360px;
+}
+
+.header-box {
+    -fx-padding: 0 4px 0 4px;
+}
+
+.title-label {
+    -fx-font-size: 22px;
+    -fx-font-weight: 700;
+    -fx-text-fill: -fx-text-primary;
+}
+
+.subtitle-label {
+    -fx-font-size: 13px;
+    -fx-font-weight: 400;
+    -fx-text-fill: -fx-text-secondary;
+}
+
+.surface-card {
+    -fx-background-color: -fx-surface-bg;
+    -fx-background-radius: 14px;
+    -fx-border-color: -fx-border-subtle;
+    -fx-border-width: 1px;
+    -fx-border-radius: 14px;
+    -fx-effect: dropshadow(gaussian, rgba(2, 6, 23, 0.45), 24, 0.15, 0, 10);
+}
+
+/* ==========================================================================
+   Campos de entrada y estados interactivos
+   ========================================================================== */
+.field-group {
+    -fx-fill-width: true;
+}
+
+.field-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+    -fx-text-fill: -fx-text-secondary;
+}
+
+.input-field {
+    -fx-background-color: -fx-input-bg;
+    -fx-text-fill: -fx-text-primary;
+    -fx-prompt-text-fill: -fx-text-muted;
+    -fx-font-family: -fx-font-mono;
+    -fx-font-size: 15px;
+    -fx-font-weight: 500;
+    -fx-padding: 11px 14px;
+    -fx-background-radius: 10px;
+    -fx-border-color: -fx-border-subtle;
+    -fx-border-width: 1px;
+    -fx-border-radius: 10px;
+    -fx-highlight-fill: -fx-accent-glow;
+    -fx-highlight-text-fill: -fx-text-primary;
+}
+
+.input-field:hover {
+    -fx-border-color: -fx-border-hover;
+}
+
+.input-field:focused {
+    -fx-background-color: -fx-elevated-bg;
+    -fx-border-color: -fx-accent;
+    -fx-border-width: 1.5px;
+    -fx-effect: dropshadow(gaussian, -fx-accent-glow, 10, 0.25, 0, 0);
+}
+
+/* Estado de error para TextField */
+.input-field.error-state,
+.input-field.error-state:hover,
+.input-field.error-state:focused {
+    -fx-background-color: -fx-error-bg;
+    -fx-border-color: -fx-error-border;
+    -fx-border-width: 1.5px;
+    -fx-effect: dropshadow(gaussian, rgba(239, 68, 68, 0.22), 10, 0.2, 0, 0);
+}
+
+/* ==========================================================================
+   Botones
+   ========================================================================== */
+.primary-button {
+    -fx-background-color: -fx-accent;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-padding: 11px 18px;
+    -fx-background-radius: 10px;
+    -fx-cursor: hand;
+}
+
+.primary-button:hover {
+    -fx-background-color: -fx-accent-hover;
+    -fx-effect: dropshadow(gaussian, -fx-accent-glow, 12, 0.3, 0, 3);
+}
+
+.primary-button:pressed {
+    -fx-background-color: -fx-accent-pressed;
+}
+
+.primary-button:focused {
+    -fx-border-color: rgba(255, 255, 255, 0.45);
+    -fx-border-width: 1px;
+    -fx-border-radius: 10px;
+}
+
+.ghost-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: -fx-text-secondary;
+    -fx-font-size: 13px;
+    -fx-font-weight: 500;
+    -fx-padding: 11px 14px;
+    -fx-background-radius: 10px;
+    -fx-border-color: -fx-border-subtle;
+    -fx-border-width: 1px;
+    -fx-border-radius: 10px;
+    -fx-cursor: hand;
+}
+
+.ghost-button:hover {
+    -fx-background-color: rgba(148, 163, 184, 0.08);
+    -fx-text-fill: -fx-text-primary;
+    -fx-border-color: -fx-border-hover;
+}
+
+.ghost-button:pressed {
+    -fx-background-color: rgba(148, 163, 184, 0.14);
+}
+
+/* ==========================================================================
+   Panel de resultado y mensajes de error
+   ========================================================================== */
+.result-panel {
+    -fx-background-color: -fx-elevated-bg;
+    -fx-background-radius: 10px;
+    -fx-border-color: -fx-border-subtle;
+    -fx-border-width: 1px;
+    -fx-border-radius: 10px;
+    -fx-padding: 14px 16px;
+}
+
+.result-panel.error-state {
+    -fx-background-color: -fx-error-bg;
+    -fx-border-color: -fx-error-border;
+}
+
+.result-caption {
+    -fx-font-size: 11px;
+    -fx-font-weight: 700;
+    -fx-text-fill: -fx-text-muted;
+}
+
+.status-badge {
+    -fx-font-size: 11px;
+    -fx-font-weight: 600;
+    -fx-text-fill: -fx-text-secondary;
+    -fx-background-color: rgba(148, 163, 184, 0.12);
+    -fx-background-radius: 999px;
+    -fx-padding: 2px 8px;
+}
+
+.status-badge.success-state {
+    -fx-text-fill: -fx-success-color;
+    -fx-background-color: -fx-success-bg;
+}
+
+.status-badge.error-state {
+    -fx-text-fill: -fx-error-color;
+    -fx-background-color: rgba(239, 68, 68, 0.18);
+}
+
+.result-value {
+    -fx-font-family: -fx-font-mono;
+    -fx-font-size: 28px;
+    -fx-font-weight: 700;
+    -fx-text-fill: -fx-text-primary;
+}
+
+.result-value.error-state {
+    -fx-font-size: 20px;
+    -fx-text-fill: -fx-error-color;
+}
+
+.feedback-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: 500;
+    -fx-text-fill: -fx-error-color;
+}
